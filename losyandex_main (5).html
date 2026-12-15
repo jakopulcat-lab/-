@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лосяндекс ID</title>
+<style>
+:root{--bg:#f5f7fa;--card:#ffffff;--text:#1b1f24;--sub:#6c7582;--accent:#ff0000;--yellow:#ffcc00;--border:#e1e5ec;--rad:14px}
+body.dark{--bg:#12151b;--card:#1b2029;--text:#eef2f7;--sub:#9aa4b2;--border:#2b3240}
+body.forest{--bg:#edf7ed;--card:#ffffff;--text:#16301b;--sub:#4b6b51;--accent:#2e7d32;--border:#c8e6c9}
+body.space{--bg:#0d1326;--card:#161f3d;--text:#e8eeff;--sub:#8ea0cc;--accent:#5c6bc0;--border:#283566}
+body.sunset{--bg:#fff3eb;--card:#ffffff;--text:#3b1c0a;--sub:#8a563a;--accent:#e65100;--border:#ffd8bf}
+body.sea{--bg:#e6f4f8;--card:#ffffff;--text:#0d2c38;--sub:#4c7282;--accent:#0277bd;--border:#bce0ed}
+body.wp-dots{background-image:radial-gradient(var(--border) 1.5px,transparent 1.5px);background-size:20px 20px}
+body.wp-grid{background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:28px 28px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background-color:var(--bg);color:var(--text);min-height:100vh}
+.sysbar{background:var(--card);border-bottom:1px solid var(--border);padding:3px 16px;font-size:11px;color:var(--sub);display:flex;justify-content:space-between}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:20px;cursor:pointer;display:flex;align-items:center;gap:8px}.logo span{color:var(--accent)}
+.ico{width:32px;height:32px;display:inline-flex;flex-shrink:0}.ico-lg{width:44px;height:44px;display:inline-flex;flex-shrink:0}
+.nav{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.nav button{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:6px 10px;border-radius:10px;cursor:pointer;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ppill{background:var(--bg);border:1px solid var(--border);padding:5px 10px;border-radius:20px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.wrap{max-width:1020px;margin:14px auto;padding:0 12px}.sec{display:none}.sec.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--rad);padding:15px;margin-bottom:12px}
+.shero{text-align:center;padding:20px 14px}
+.sbox-bar{display:flex;max-width:680px;margin:12px auto 0;border:2px solid var(--yellow);border-radius:14px;overflow:hidden;background:var(--card)}
+.sbox-bar.st-gg{border-color:#4285f4;border-radius:24px}.sbox-bar.st-op{border-color:#ff1b2d}.sbox-bar.st-ml{border-color:#005ff9}.sbox-bar.st-dd{border-color:#de5833}.sbox-bar.st-bg{border-color:#008373}
+.sbox-bar input{flex:1;border:none;padding:11px 14px;font-size:15px;background:transparent;color:var(--text);outline:none;min-width:140px}
+.sbox-bar button{background:var(--yellow);border:none;padding:0 16px;font-weight:800;font-size:14px;cursor:pointer;color:#111}
+.sbox-bar button.yab{background:#ff0000;color:#fff}
+.widgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px}
+.wcard{background:var(--card);border:1px solid var(--border);border-radius:var(--rad);padding:11px;font-size:13px;cursor:pointer}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px;margin-top:10px}
+.sitem{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px;text-decoration:none;color:var(--text);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.toon-box{background:#fdfcf7;color:#222;border:2px solid #d4cfc0;border-radius:16px;padding:14px}
+.toon-top{font-size:20px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.toon-arrow{background:#ffe64d;padding:4px 14px;border-radius:6px 18px 18px 6px;font-size:14px;border:1.5px solid #e0c322}
+.toon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toon-cell b{font-size:14px;color:#3b6ea5;display:flex;align-items:center;gap:6px}
+.dot-g{width:12px;height:12px;border-radius:50%;background:#4cd137;display:inline-block}
+.dline{height:4px;background:#b2b8c2;border-radius:3px;margin-top:6px}.dline.w70{width:72%}
+.chdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.fbtn{background:linear-gradient(135deg,#ff0000,#ff8800);color:#fff;border:none;border-radius:10px;padding:8px 13px;font-weight:800;font-size:12px;cursor:pointer}
+.clog{height:310px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;background:var(--bg)}
+.msg{max-width:82%;padding:8px 12px;border-radius:12px;line-height:1.4;white-space:pre-wrap}.msg.u{align-self:flex-end;background:#fff3bf;color:#111}.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--border)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select,textarea{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}.btn.sec{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.sgrid-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;max-height:52vh;overflow-y:auto}
+.sbox{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px;display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}
+.mitem,.pcard{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:10px;margin-bottom:8px}
+.pcard{display:flex;align-items:center;justify-content:space-between;gap:8px}.pcard.cur{border:2px solid var(--accent)}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.58);z-index:100;align-items:center;justify-content:center;padding:16px}.mbg.open{display:flex}
+.mbox{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;max-width:400px;width:100%;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="sysbar" id="sysBar"><span>📶 ЛЕСМТС • Ромашкова долина</span><span>Лосяндекс ID • 🔋 100%</span></div>
+<div class="topbar">
+  <div class="logo" id="logoBtn"><span class="ico"><svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><circle cx="50" cy="50" r="48" fill="#ff0000"/><circle cx="50" cy="60" r="23" fill="#ffffff"/><path d="M40,42 C38,34 34,33 30,35 C25,37 22,33 23,27 C24,22 28,20 31,23 C33,25 33,28 35,28 C37,28 36,21 40,21 C44,21 43,28 45,29 C47,29 48,24 51,26 C53,28 51,35 46,38 L44,43 Z" fill="#ffffff"/><path d="M60,42 C62,34 66,33 70,35 C75,37 78,33 77,27 C76,22 72,20 69,23 C67,25 67,28 65,28 C63,28 64,21 60,21 C56,21 57,28 55,29 C53,29 52,24 49,26 C47,28 49,35 54,38 L56,43 Z" fill="#ffffff"/></svg></span><div id="bTop"><span>Лос</span>яндекс</div></div>
+  <div class="nav">
+    <button type="button" class="active" id="b-home">🏠 Главная</button>
+    <button type="button" id="b-ai"><span style="width:16px;height:16px;display:inline-flex"><svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><circle cx="50" cy="50" r="48" fill="#ff0000"/><circle cx="50" cy="60" r="23" fill="#ffffff"/><path d="M40,42 C38,34 34,33 30,35 C25,37 22,33 23,27 C24,22 28,20 31,23 C33,25 33,28 35,28 C37,28 36,21 40,21 C44,21 43,28 45,29 C47,29 48,24 51,26 C53,28 51,35 46,38 L44,43 Z" fill="#ffffff"/><path d="M60,42 C62,34 66,33 70,35 C75,37 78,33 77,27 C76,22 72,20 69,23 C67,25 67,28 65,28 C63,28 64,21 60,21 C56,21 57,28 55,29 C53,29 52,24 49,26 C47,28 49,35 54,38 L56,43 Z" fill="#ffffff"/></svg></span> Ваш Лосяш</button>
+    <button type="button" id="b-maps">🗺️ Карты</button>
+    <button type="button" id="b-srv">🧰 Сервисы</button>
+    <button type="button" id="b-set">⚙️ Настройки (14)</button>
+    <div class="ppill" id="pPill"><span id="topAv">🦌</span><span id="topNm">Лосяш</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="s-home" class="sec active">
+    <div class="card shero">
+      <div style="font-size:26px;font-weight:900;display:inline-flex;align-items:center;gap:10px"><span class="ico-lg"><svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><circle cx="50" cy="50" r="48" fill="#ff0000"/><circle cx="50" cy="60" r="23" fill="#ffffff"/><path d="M40,42 C38,34 34,33 30,35 C25,37 22,33 23,27 C24,22 28,20 31,23 C33,25 33,28 35,28 C37,28 36,21 40,21 C44,21 43,28 45,29 C47,29 48,24 51,26 C53,28 51,35 46,38 L44,43 Z" fill="#ffffff"/><path d="M60,42 C62,34 66,33 70,35 C75,37 78,33 77,27 C76,22 72,20 69,23 C67,25 67,28 65,28 C63,28 64,21 60,21 C56,21 57,28 55,29 C53,29 52,24 49,26 C47,28 49,35 54,38 L56,43 Z" fill="#ffffff"/></svg></span><div id="bHero"><span style="color:var(--accent)">Лос</span>яндекс</div></div>
+      <div id="newsLine" style="font-size:13px;color:var(--sub);margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap">
+        <span id="newsText">Главное в лесу: в Ромашковой долине солнечно (+23°C), пробки 0 баллов</span>
+        <button type="button" class="btn sec" id="nextNewsBtn" style="padding:2px 8px;font-size:11px" title="Следующая новость">🔄</button>
+      </div>
+      <div class="sbox-bar" id="sBox"><input id="qIn" placeholder="Найдётся всё в лесу и интернете..."><button type="button" id="sBtn">НАЙТИ!</button><button type="button" class="yab" id="yaBtn">В Яндекс</button></div>
+    </div>
+    <div class="widgets" id="wRow">
+      <div class="wcard"><b>☀️ Погода</b><div style="color:var(--sub)">+23°C, ясно</div></div>
+      <div class="wcard"><b>🚦 Пробки</b><div style="color:#2e7d32;font-weight:700">0 баллов • Свободно</div></div>
+      <div class="wcard" id="wMaps"><b>🗺️ Карта леса</b><div style="color:var(--sub)">Домики Смешариков →</div></div>
+      <div class="wcard" id="wAi" style="display:flex;align-items:center;gap:8px"><span class="ico"><svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><circle cx="50" cy="50" r="48" fill="#ff0000"/><circle cx="50" cy="60" r="23" fill="#ffffff"/><path d="M40,42 C38,34 34,33 30,35 C25,37 22,33 23,27 C24,22 28,20 31,23 C33,25 33,28 35,28 C37,28 36,21 40,21 C44,21 43,28 45,29 C47,29 48,24 51,26 C53,28 51,35 46,38 L44,43 Z" fill="#ffffff"/><path d="M60,42 C62,34 66,33 70,35 C75,37 78,33 77,27 C76,22 72,20 69,23 C67,25 67,28 65,28 C63,28 64,21 60,21 C56,21 57,28 55,29 C53,29 52,24 49,26 C47,28 49,35 54,38 L56,43 Z" fill="#ffffff"/></svg></span><div><b>Ваш Лосяш</b><div style="color:var(--accent);font-weight:700">Открыть чат →</div></div></div>
+    </div>
+    <div id="wQuick" class="card" style="display:none"></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h3>🌐 Все сайты Яндекса и интернета (40)</h3>
+        <select id="catF"><option value="all">Все (40)</option><option value="yandex">Яндекс</option><option value="video">Видео и Кино</option><option value="social">Соцсети и Игры</option><option value="shop">Покупки и Учёба</option></select>
+      </div>
+      <div class="sgrid" id="sGrid"></div>
+    </div>
+  </div>
+
+  <div id="s-ai" class="sec">
+    <div class="card">
+      <div class="chdr">
+        <div style="display:flex;align-items:center;gap:10px"><div class="ico-lg"><svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><circle cx="50" cy="50" r="48" fill="#ff0000"/><circle cx="50" cy="60" r="23" fill="#ffffff"/><path d="M40,42 C38,34 34,33 30,35 C25,37 22,33 23,27 C24,22 28,20 31,23 C33,25 33,28 35,28 C37,28 36,21 40,21 C44,21 43,28 45,29 C47,29 48,24 51,26 C53,28 51,35 46,38 L44,43 Z" fill="#ffffff"/><path d="M60,42 C62,34 66,33 70,35 C75,37 78,33 77,27 C76,22 72,20 69,23 C67,25 67,28 65,28 C63,28 64,21 60,21 C56,21 57,28 55,29 C53,29 52,24 49,26 C47,28 49,35 54,38 L56,43 Z" fill="#ffffff"/></svg></div><div><div style="font-weight:800;font-size:16px">Ваш Лосяш</div><div style="font-size:12px;color:var(--sub)" id="aiSub">Авто • Классический</div></div></div>
+        <div class="row"><button type="button" class="fbtn" id="fVerBtn">🚀 Полная версия Ваш Лосяш</button><button type="button" class="btn sec" id="tAiSet">⚙️ Настройки Лосяша (24)</button></div>
+      </div>
+      <div id="aiSubSet" style="display:none;margin-bottom:10px"><div class="sgrid-set" id="aSetGrid"></div></div>
+      <div class="clog" id="chatLog"></div>
+      <div class="row" id="cRow"><input id="aiIn" style="flex:1" placeholder="Спросите Лосяша или напишите: Нарисуй: ..."><button type="button" class="btn sec" id="vBtn">🎙️</button><button type="button" class="btn" id="sendAi">Отправить</button></div>
+      <div class="row" id="aRow" style="display:none;justify-content:center"><button type="button" class="btn" id="bigV">🎙️ Говорить</button><button type="button" class="btn sec" id="stpV">⏹️ Стоп</button></div>
+    </div>
+  </div>
+
+  <div id="s-maps" class="sec">
+    <div class="card">
+      <h3>🗺️ Лос.Карты — Ромашкова долина</h3>
+      <svg viewBox="0 0 600 250" style="width:100%;margin-top:8px;border-radius:14px;background:#b7e4c7;border:1px solid var(--border)">
+        <path d="M0,190 Q180,150 340,195 T600,175 L600,250 L0,250 Z" fill="#74c69d"/>
+        <path d="M40,125 Q200,75 380,135 T560,105" fill="none" stroke="#90e0ef" stroke-width="18" stroke-linecap="round"/>
+        <g id="pl-los" style="cursor:pointer"><circle cx="120" cy="75" r="20" fill="#ff0000"/><text x="120" y="81" text-anchor="middle" font-size="18">🦌</text><text x="120" y="109" text-anchor="middle" font-size="11" font-weight="bold">Лосяш</text></g>
+        <g id="pl-kop" style="cursor:pointer"><circle cx="270" cy="60" r="20" fill="#e67e22"/><text x="270" y="66" text-anchor="middle" font-size="18">🐻</text><text x="270" y="94" text-anchor="middle" font-size="11" font-weight="bold">Копатыч</text></g>
+        <g id="pl-pin" style="cursor:pointer"><circle cx="460" cy="75" r="20" fill="#34495e"/><text x="460" y="81" text-anchor="middle" font-size="18">🐧</text><text x="460" y="109" text-anchor="middle" font-size="11" font-weight="bold">Пин</text></g>
+        <g id="pl-kro" style="cursor:pointer"><circle cx="190" cy="180" r="20" fill="#00a8ff"/><text x="190" y="186" text-anchor="middle" font-size="18">🐰</text><text x="190" y="214" text-anchor="middle" font-size="11" font-weight="bold">Крош</text></g>
+        <g id="pl-nyu" style="cursor:pointer"><circle cx="410" cy="185" r="20" fill="#ff6b81"/><text x="410" y="191" text-anchor="middle" font-size="18">🐷</text><text x="410" y="219" text-anchor="middle" font-size="11" font-weight="bold">Нюша</text></g>
+      </svg>
+      <div id="mapInfo" style="margin-top:8px;padding:9px;border-radius:10px;background:var(--bg);font-size:13px;font-weight:600">Нажмите на домик на карте.</div>
+    </div>
+  </div>
+
+  <div id="s-srv" class="sec">
+    <div class="card">
+      <div class="row" style="margin-bottom:10px">
+        <button type="button" class="btn" id="st-mail">✉️ Лос.Почта</button>
+        <button type="button" class="btn sec" id="st-trans">🌐 Переводчик</button>
+        <button type="button" class="btn sec" id="st-notes">📝 Заметки</button>
+        <button type="button" class="btn sec" id="st-game">🥕 Игра</button>
+      </div>
+      <div id="srv-mail"><div style="font-size:12px;color:var(--sub);margin-bottom:6px">Адрес: <b id="mailAddr"></b></div><div id="mailList"></div><div class="row" style="margin-top:8px"><select id="mTo"><option>Крош</option><option>Пин</option><option>Копатыч</option><option>Нюша</option></select><input id="mTx" style="flex:1" placeholder="Письмо..."><button type="button" class="btn" id="sndM">Отправить</button></div></div>
+      <div id="srv-trans" style="display:none"><div class="row" style="margin-bottom:8px"><select id="trDir"><option value="ru-en">RU → EN</option><option value="en-ru">EN → RU</option></select><button type="button" class="btn" id="doTr">Перевести</button></div><div class="row"><textarea id="trIn" rows="3" style="flex:1"></textarea><textarea id="trOut" rows="3" style="flex:1" readonly></textarea></div></div>
+      <div id="srv-notes" style="display:none"><textarea id="notesArea" rows="6" style="width:100%" placeholder="Заметки профиля..."></textarea></div>
+      <div id="srv-game" style="display:none;text-align:center"><div style="margin-bottom:6px;font-weight:700">Счёт: <span id="gSc">0</span> 🥕</div><canvas id="gCvs" width="420" height="240" style="background:#d8f3dc;border-radius:12px;max-width:100%"></canvas><div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="btn sec" id="gL">◀</button><button type="button" class="btn" id="gSt">▶️ Старт</button><button type="button" class="btn sec" id="gR">▶</button></div></div>
+    </div>
+  </div>
+
+  <div id="s-set" class="sec">
+    <div class="card">
+      <h3 style="margin-bottom:8px">👤 Профили Лосяндекс ID</h3>
+      <div id="profList"></div>
+      <div class="row" style="margin-top:8px"><select id="nAv"><option>🦌</option><option>🐰</option><option>🐧</option><option>🐷</option><option>🐻</option><option>🦉</option><option>🦔</option><option>🐑</option></select><input id="nNm" placeholder="Имя"><input id="nLg" placeholder="Логин"><button type="button" class="btn" id="addP">+ Создать</button></div>
+    </div>
+    <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><h3>⚙️ Настройки портала (14)</h3><button type="button" class="btn sec" id="rstP">Сбросить</button></div><div class="sgrid-set" id="pSetGrid"></div></div>
+  </div>
+</div>
+
+<div class="mbg" id="cMod"><div class="mbox"><div class="ico-lg" style="margin:0 auto 10px"><svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><circle cx="50" cy="50" r="48" fill="#ff0000"/><circle cx="50" cy="60" r="23" fill="#ffffff"/><path d="M40,42 C38,34 34,33 30,35 C25,37 22,33 23,27 C24,22 28,20 31,23 C33,25 33,28 35,28 C37,28 36,21 40,21 C44,21 43,28 45,29 C47,29 48,24 51,26 C53,28 51,35 46,38 L44,43 Z" fill="#ffffff"/><path d="M60,42 C62,34 66,33 70,35 C75,37 78,33 77,27 C76,22 72,20 69,23 C67,25 67,28 65,28 C63,28 64,21 60,21 C56,21 57,28 55,29 C53,29 52,24 49,26 C47,28 49,35 54,38 L56,43 Z" fill="#ffffff"/></svg></div><h3>Вы точно хотите перейти по ссылке?</h3><p style="font-size:13px;color:var(--sub);margin-top:8px">Откроется полная версия <b>«Ваш Лосяш»</b> (<code>losyash_characters_video.html</code>).</p><div class="row" style="justify-content:center;margin-top:14px"><button type="button" class="btn" style="background:#28a745;padding:10px 24px" id="mYes">Да</button><button type="button" class="btn sec" style="padding:10px 24px" id="mNo">Нет</button></div></div></div>
+
+<script>
+var FOREST_NEWS=[
+'Главное в лесу: в Ромашковой долине солнечно (+23°C), пробки 0 баллов',
+'Главное в лесу: Пин закончил сборку нового двигателя для Шаролёта!',
+'Главное в лесу: у Копатыча поспел рекордный урожай мёда и морковки',
+'Главное в лесу: Лосяш открыл новую комету в созвездии Большой Медведицы',
+'Главное в лесу: Нюша и Бараш готовят вечерний концерт на главной поляне',
+'Главное в лесу: Совунья провела утреннюю зарядку для всех жителей долины',
+'Главное в лесу: Крош и Ёжик нашли редкую бабочку для коллекции',
+'Главное в лесу: Кар-Карыч играет новую мелодию на рояле у берега моря'
+];
+
+var SITES=[
+['Яндекс Поиск','🔍','yandex','https://ya.ru/?text='],['Яндекс Картинки','🖼️','yandex','https://ya.ru/images/search?text='],
+['Яндекс Видео','🎬','video','https://ya.ru/video/search?text='],['Яндекс Карты','🗺️','yandex','https://yandex.ru/maps/?text='],
+['Яндекс Маркет','🛍️','shop','https://market.yandex.ru/search?text='],['Кинопоиск','🎞️','video','https://www.kinopoisk.ru/index.php?kp_query='],
+['Яндекс Музыка','🎵','yandex','https://music.yandex.ru/search?text='],['Яндекс Переводчик','🌐','yandex','https://translate.yandex.ru/?text='],
+['Яндекс Погода','☀️','yandex','https://yandex.ru/pogoda/'],['Яндекс Почта','✉️','yandex','https://mail.yandex.ru/'],
+['Яндекс Диск','☁️','yandex','https://disk.yandex.ru/'],['Яндекс Go','🚕','yandex','https://taxi.yandex.ru/'],
+['Яндекс Еда','🍔','shop','https://eda.yandex.ru/'],['Яндекс Лавка','🛒','shop','https://lavka.yandex.ru/'],
+['Яндекс Книги','📚','shop','https://books.yandex.ru/'],['Яндекс Игры','🎮','social','https://yandex.ru/games/'],
+['Яндекс Учебник','🎓','shop','https://education.yandex.ru/'],['Алиса AI','✨','yandex','https://alice.yandex.ru/'],
+['Шедеврум','🎨','yandex','https://shedevrum.ai/'],['Авто.ру','🚗','shop','https://auto.ru/'],
+['RUTUBE','📺','video','https://rutube.ru/search/?query='],['VK Видео','▶️','video','https://vk.com/video?q='],
+['YouTube','📹','video','https://www.youtube.com/results?search_query='],['Иви','🍿','video','https://www.ivi.ru/search/?q='],
+['Okko','🎥','video','https://okko.tv/search/'],['Twitch','🟣','video','https://www.twitch.tv/search?term='],
+['Дзен','📰','video','https://dzen.ru/search?query='],['Google','🔎','yandex','https://www.google.com/search?q='],
+['Википедия','📖','shop','https://ru.wikipedia.org/w/index.php?search='],['ВКонтакте','💬','social','https://vk.com/'],
+['Telegram Web','✈️','social','https://web.telegram.org/'],['Одноклассники','🟠','social','https://ok.ru/'],
+['Пикабу','📌','social','https://pikabu.ru/search?q='],['Хабр','💻','social','https://habr.com/ru/search/?q='],
+['Steam','🕹️','social','https://store.steampowered.com/search/?term='],['Minecraft Wiki','⛏️','social','https://minecraft.fandom.com/ru/wiki/'],
+['Ozon','📦','shop','https://www.ozon.ru/search/?text='],['Wildberries','🟣','shop','https://www.wildberries.ru/catalog/0/search.aspx?search='],
+['Авито','🏷️','shop','https://www.avito.ru/?q='],['2ГИС','🧭','yandex','https://2gis.ru/']
+];
+
+var P_SET=[
+['pTheme','1. Тема оформления','sel',[['light','Светлая'],['dark','Тёмная'],['forest','Лесная'],['space','Космическая'],['sunset','Закатная'],['sea','Морская']],'light'],
+['pWall','2. Обои фона','sel',[['none','Чистый'],['dots','Точки'],['grid','Сетка']],'none'],
+['pShowAi','3. Ваш Лосяш в портале','sel',[['on','Включён'],['off','Выключен']],'on'],
+['pEngine','4. Поисковая система','sel',[['los','Лосяндекс + Яндекс'],['ya','Сразу Яндекс (ya.ru)'],['gg','Google'],['ml','Mail.ru'],['dd','DuckDuckGo']],'los'],
+['pBarStyle','5. Стиль строки поиска','sel',[['los','Лосяндекс'],['ya','Яндекс'],['gg','Google'],['op','Opera / Орега'],['ml','Mail.ru'],['dd','DuckDuckGo'],['bg','Bing']],'los'],
+['pCustomName','6. Название портала','txt','','Лосяндекс'],
+['pTarget','7. Открытие сайтов','sel',[['_blank','Новая вкладка'],['_self','Текущая вкладка']],'_blank'],
+['pRadius','8. Скругление углов','sel',[['14px','Обычное'],['24px','Сильное'],['6px','Строгое']],'14px'],
+['pSysBar','9. Панель ЛЕСМТС','sel',[['on','Показывать'],['off','Скрыть']],'on'],
+['pNews','10. Строка «Главное в лесу»','sel',[['on','Показывать'],['off','Скрыть']],'on'],
+['pWidgets','11. Виджеты главная','sel',[['on','Показывать'],['off','Скрыть']],'on'],
+['pQuickWiki','12. Ответ Лосяша в поиске','sel',[['on','Включён'],['off','Выключен']],'on'],
+['pClearQ','13. Очищать поиск','sel',[['off','Нет'],['on','Да']],'off'],
+['pStartTab','14. Стартовая вкладка','sel',[['home','Главная'],['ai','Ваш Лосяш'],['maps','Карты'],['srv','Сервисы'],['set','Настройки']],'home']
+];
+
+var A_SET=[
+['aIntel','1. Интеллект','sel',[['auto','Авто'],['expert','Эксперт x2']],'auto'],
+['aComm','2. Общение','sel',[['chat','Чат'],['audio','Аудио']],'chat'],
+['aVer','3. Модель','sel',[['classic','Классический'],['ai','Ваш Лосяш AI'],['gpt','Ваш Лосяш GPT']],'classic'],
+['aMood','4. Характер','sel',[['prof','Профессор'],['friend','Дружелюбный'],['strict','Строгий']],'prof'],
+['aVoice','5. Озвучка','sel',[['off','Выкл'],['on','Вкл']],'off'],
+['aRate','6. Скорость речи','sel',[['0.85','Медленно'],['1','Норма'],['1.25','Быстро']],'1'],
+['aPitch','7. Тембр голоса','sel',[['0.8','Низкий'],['1','Обычный'],['1.25','Высокий']],'1'],
+['aUser','8. Обращение','txt','','Друг'],
+['aWiki','9. Википедия','sel',[['on','Вкл'],['off','База']],'on'],
+['aSteps','10. По шагам','sel',[['on','Да'],['off','Нет']],'on'],
+['aSum','11. Вывод Эксперта','sel',[['on','Да'],['off','Нет']],'on'],
+['aQuotes','12. «Феноменально!»','sel',[['on','Да'],['off','Нет']],'on'],
+['aHumor','13. Юмор','sel',[['med','Средний'],['high','Высокий'],['low','Нет']],'med'],
+['aImgSt','14. Стиль картинок','sel',[['cartoon','Мультфильм'],['photo','Фото'],['anime','Аниме'],['space','Космос']],'cartoon'],
+['aImgSz','15. Формат картинок','sel',[['768/768','1:1'],['1024/576','16:9']],'768/768'],
+['aMem','16. Память контекста','sel',[['on','Вкл'],['off','Выкл']],'on'],
+['aHist','17. Сохранять чат','sel',[['on','Да'],['off','Нет']],'on'],
+['aTime','18. Время сообщений','sel',[['on','Да'],['off','Нет']],'on'],
+['aFont','19. Шрифт чата','sel',[['14px','14px'],['16px','16px'],['12px','12px']],'14px'],
+['aCreat','20. Креативность','sel',[['high','Высокая'],['norm','Обычная']],'high'],
+['aCheck','21. Проверка AI','sel',[['on','Вкл'],['off','Выкл']],'on'],
+['aLength','22. Длина ответа','sel',[['med','Средняя'],['long','Длинная'],['short','Краткая']],'med'],
+['aAutoG','23. Приветствие','sel',[['on','Да'],['off','Нет']],'on'],
+['aEnter','24. Отправка Enter','sel',[['on','Да'],['off','Кнопкой']],'on']
+];
+
+function gS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+var profs=[
+  {id:'p1',name:'Лосяш',login:'losyash',av:'🦌',cfg:{},notes:'Изучить звёздное небо.',mails:[['Пин','Заходи в ангар!'],['Крош','Пошли за морковкой!']]},
+  {id:'p2',name:'Крош',login:'krosh',av:'🐰',cfg:{pTheme:'forest'},notes:'План приключений!',mails:[['Ёжик','Не забудь сачок!']]}
+],curId='p1',edId=null,cfg={},lastQ='',newsIdx=0;
+
+try{var rawP=JSON.parse(gS('los_id_profiles'));if(Array.isArray(rawP)&&rawP.length)profs=rawP;}catch(e){}
+var savedId=gS('los_id_cur');if(savedId&&profs.some(function(p){return p.id===savedId}))curId=savedId;
+
+function curP(){return profs.find(function(p){return p.id===curId})||profs[0]}
+function saveAll(){var p=curP();if(p)p.cfg=Object.assign({},cfg);sS('los_id_profiles',JSON.stringify(profs));sS('los_id_cur',curId)}
+
+function updateForestNews(){
+  var el=document.getElementById('newsText');
+  if(el)el.textContent=FOREST_NEWS[newsIdx%FOREST_NEWS.length];
+  newsIdx++;
+}
+setInterval(updateForestNews,60000);
+
+function loadProf(){
+  var p=curP();P_SET.concat(A_SET).forEach(function(s){cfg[s[0]]=s[4]});
+  if(p.cfg)Object.assign(cfg,p.cfg);
+  if(!p.cfg||!p.cfg.aUser)cfg.aUser=p.name;
+  document.getElementById('topAv').textContent=p.av;
+  document.getElementById('topNm').textContent=p.name;
+  document.getElementById('mailAddr').textContent=p.login+'@losyandex.ru';
+  document.getElementById('notesArea').value=p.notes||'';
+  renderMails();renderProfs();
+  mkGrid(P_SET,'pSetGrid');mkGrid(A_SET,'aSetGrid');
+  applyCfg();
+}
+
+function mkGrid(arr,id){
+  var el=document.getElementById(id);
+  el.innerHTML=arr.map(function(s){
+    if(s[2]==='sel')return '<div class="sbox"><label>'+s[1]+'</label><select data-k="'+s[0]+'">'+s[3].map(function(o){return '<option value="'+o[0]+'"'+(cfg[s[0]]===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>';
+    return '<div class="sbox"><label>'+s[1]+'</label><input data-k="'+s[0]+'" value="'+(cfg[s[0]]||'')+'"></div>';
+  }).join('');
+  el.querySelectorAll('select,input').forEach(function(i){i.addEventListener('change',function(){cfg[this.dataset.k]=this.value;saveAll();applyCfg()})});
+}
+
+function applyCfg(){
+  document.body.className=(cfg.pTheme!=='light'?cfg.pTheme:'')+(cfg.pWall!=='none'?' wp-'+cfg.pWall:'');
+  document.documentElement.style.setProperty('--rad',cfg.pRadius||'14px');
+  document.getElementById('sysBar').style.display=cfg.pSysBar==='on'?'flex':'none';
+  document.getElementById('newsLine').style.display=cfg.pNews==='on'?'flex':'none';
+  document.getElementById('wRow').style.display=cfg.pWidgets==='on'?'grid':'none';
+  document.getElementById('b-ai').style.display=cfg.pShowAi==='on'?'inline-flex':'none';
+  document.getElementById('wAi').style.display=cfg.pShowAi==='on'?'flex':'none';
+  var bn=(cfg.pCustomName||'Лосяндекс').trim();
+  var h=bn.toLowerCase()==='лосяндекс'?'<span style="color:var(--accent)">Лос</span>яндекс':bn;
+  document.getElementById('bTop').innerHTML=h;document.getElementById('bHero').innerHTML=h;
+  document.getElementById('sBox').className='sbox-bar st-'+(cfg.pBarStyle||'los');
+  document.getElementById('aiSub').textContent='Интеллект: '+(cfg.aIntel==='expert'?'Эксперт x2':'Авто')+' • Модель: '+cfg.aVer.toUpperCase();
+  document.getElementById('chatLog').style.fontSize=cfg.aFont||'14px';
+  document.getElementById('cRow').style.display=cfg.aComm==='chat'?'flex':'none';
+  document.getElementById('aRow').style.display=cfg.aComm==='audio'?'flex':'none';
+  renderSites();
+}
+
+function go(id){
+  document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('active')});
+  document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('active')});
+  var s=document.getElementById('s-'+id),b=document.getElementById('b-'+id);
+  if(s)s.classList.add('active');if(b)b.classList.add('active');
+}
+
+function renderSites(){
+  var q=encodeURIComponent(document.getElementById('qIn').value.trim()),c=document.getElementById('catF').value;
+  document.getElementById('sGrid').innerHTML=SITES.filter(function(s){return c==='all'||s[2]===c}).map(function(s){return '<a class="sitem" href="'+s[3]+q+'" target="'+(cfg.pTarget||'_blank')+'"><span>'+s[1]+'</span><span>'+s[0]+'</span></a>'}).join('');
+}
+
+function wiki(q,exp){
+  return fetch('https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&format=json&origin=*')
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(d.query&&d.query.search&&d.query.search.length){
+        var t=d.query.search[0].title,ch=exp?800:(cfg.aLength==='long'?550:(cfg.aLength==='short'?180:320));
+        return fetch('https://ru.wikipedia.org/w/api.php?action=query&prop=extracts&exintro&explaintext&exchars='+ch+'&titles='+encodeURIComponent(t)+'&format=json&origin=*')
+          .then(function(r2){return r2.json()})
+          .then(function(d2){var pg=d2.query.pages,k=Object.keys(pg)[0];return(pg[k]&&pg[k].extract)||('Тема «'+q+'» весьма интересна!')});
+      }
+      return 'Тема «'+q+'» весьма интересна!';
+    }).catch(function(){return 'Тема «'+q+'» весьма интересна!'});
+}
+
+function doSearch(){
+  var raw=document.getElementById('qIn').value.trim(),enc=encodeURIComponent(raw);
+  var u={ya:'https://ya.ru/?text=',gg:'https://www.google.com/search?q=',ml:'https://mail.ru/search?q=',dd:'https://duckduckgo.com/?q='};
+  if(u[cfg.pEngine]){window.open(u[cfg.pEngine]+enc,'_blank');return;}
+  renderSites();
+  if(!raw)return;
+  var w=document.getElementById('wQuick');w.style.display='block';
+  var lines='<div class="dline"></div><div class="dline w70"></div>';
+  var toon='<div class="toon-box">'+
+    '<div class="toon-top"><span style="color:#ff0000">Лос</span>яндекс <span class="toon-arrow">НАЙТИ!</span> <span style="font-size:13px;color:#555;margin-left:6px">Запрос: «'+raw.replace(/</g,'&lt;')+'»</span></div>'+
+    '<div class="toon-grid">'+
+      '<div class="toon-cell"><b>погода ⛅ +23°C</b>'+lines+'</div>'+
+      '<div class="toon-cell"><b>пробки <span class="dot-g"></span> 0 баллов</b>'+lines+'</div>'+
+      '<div class="toon-cell" id="tMapGo" style="cursor:pointer"><b>карта леса →</b>'+lines+'</div>'+
+      '<div class="toon-cell"><b>афиша</b>'+lines+'</div>'+
+    '</div>'+
+    '<div class="row" style="margin-top:10px">'+
+      '<a href="https://ya.ru/?text='+enc+'" target="_blank" style="background:#ffcc00;color:#111;text-decoration:none;padding:7px 13px;border-radius:10px;font-weight:800;font-size:13px">🔍 Открыть в Яндексе (ya.ru)</a>'+
+      '<a href="https://ya.ru/images/search?text='+enc+'" target="_blank" class="sitem">🖼️ Картинки</a>'+
+      '<a href="https://ya.ru/video/search?text='+enc+'" target="_blank" class="sitem">🎬 Видео</a>'+
+      '<a href="https://yandex.ru/maps/?text='+enc+'" target="_blank" class="sitem">🗺️ Карты</a>'+
+    '</div></div><div id="wAns" style="margin-top:10px"></div>';
+  w.innerHTML=toon;
+  document.getElementById('tMapGo').addEventListener('click',function(){go('maps')});
+  if(cfg.pShowAi==='on'&&cfg.pQuickWiki==='on'){
+    document.getElementById('wAns').innerHTML='<b>Ваш Лосяш</b> ищет ответ...';
+    wiki(raw,false).then(function(txt){var b=document.getElementById('wAns');if(b)b.innerHTML='<b>Ответ Вашего Лосяша:</b><div style="margin-top:4px">'+txt+'</div>'});
+  }
+  if(cfg.pClearQ==='on')document.getElementById('qIn').value='';
+}
+
+function addMsg(r,t,img){
+  var l=document.getElementById('chatLog'),d=document.createElement('div');
+  d.className='msg '+r;d.textContent=(cfg.aTime==='on'?'['+new Date().toLocaleTimeString().slice(0,5)+'] ':'')+t;
+  if(img){var im=document.createElement('img');im.src=img;im.style.cssText='max-width:100%;border-radius:10px;margin-top:6px;display:block';d.appendChild(im)}
+  l.appendChild(d);l.scrollTop=l.scrollHeight;
+}
+
+function sendAi(){
+  var inp=document.getElementById('aiIn'),q=inp.value.trim();if(!q)return;
+  inp.value='';addMsg('u',q);var prf=cfg.aQuotes==='on'?'Феноменально! ':'';
+  if(/^нарисуй[:\s]/i.test(q)){
+    var p=q.replace(/^нарисуй[:\s]*/i,''),sz=(cfg.aImgSz||'768/768').split('/');
+    addMsg('a',prf+'Рисунок готов:','https://image.pollinations.ai/prompt/'+encodeURIComponent(p+', '+cfg.aImgSt)+'?width='+sz[0]+'&height='+sz[1]+'&nologo=true');return;
+  }
+  if(/кто ты/i.test(q)){addMsg('a',prf+'Я — Ваш Лосяш, учёный из Ромашковой долины и нейросеть Лосяндекса!');return;}
+  var qq=(/^(подробнее|ещё)$/i.test(q)&&cfg.aMem==='on'&&lastQ)?lastQ:(lastQ=q),exp=cfg.aIntel==='expert';
+  (cfg.aWiki==='on'?wiki(qq,exp):Promise.resolve('Изучаем «'+qq+'», '+cfg.aUser+'.')).then(function(a){
+    if(cfg.aVer==='ai')a='📊 [Лосяш AI]: '+a;if(cfg.aVer==='gpt')a='💡 [Лосяш GPT]: '+a;
+    if(exp&&cfg.aSum==='on')a+='\n📌 Вывод Эксперта x2: факты проверены.';
+    a=prf+a;addMsg('a',a);
+    if((cfg.aVoice==='on'||cfg.aComm==='audio')&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(a);u.lang='ru-RU';u.rate=parseFloat(cfg.aRate||'1');u.pitch=parseFloat(cfg.aPitch||'1');speechSynthesis.speak(u)}
+  });
+}
+
+function renderProfs(){
+  document.getElementById('profList').innerHTML=profs.map(function(p){
+    var cur=p.id===curId;
+    if(p.id===edId){
+      var avs=['🦌','🐰','🐧','🐷','🐻','🦉','🦔','🐑','🦊','🐱'].map(function(a){return '<option'+(p.av===a?' selected':'')+'>'+a+'</option>'}).join('');
+      return '<div class="pcard cur" style="flex-wrap:wrap"><div class="row"><select id="eAv">'+avs+'</select><input id="eNm" value="'+p.name.replace(/"/g,'&quot;')+'"><input id="eLg" value="'+p.login+'"></div><div class="row"><button type="button" class="btn" data-a="sv" data-i="'+p.id+'">💾</button><button type="button" class="btn sec" data-a="cn">✖</button></div></div>';
+    }
+    return '<div class="pcard '+(cur?'cur':'')+'"><div><b>'+p.av+' '+p.name+'</b> <span style="font-size:12px;color:var(--sub)">('+p.login+'@losyandex.ru)</span></div><div class="row">'+(!cur?'<button type="button" class="btn sec" data-a="sw" data-i="'+p.id+'">Выбрать</button>':'')+'<button type="button" class="btn sec" data-a="ed" data-i="'+p.id+'">✏️</button><button type="button" class="btn sec" style="color:#d90429" data-a="dl" data-i="'+p.id+'">🗑️</button></div></div>';
+  }).join('');
+}
+
+document.getElementById('profList').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;
+  var a=b.dataset.a,id=b.dataset.i;
+  if(a==='sw'){saveAll();curId=id;edId=null;saveAll();loadProf()}
+  else if(a==='ed'){edId=id;renderProfs()}
+  else if(a==='cn'){edId=null;renderProfs()}
+  else if(a==='sv'){var t=profs.find(function(x){return x.id===id});if(t){t.name=document.getElementById('eNm').value.trim()||t.name;t.login=document.getElementById('eLg').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'')||t.login;t.av=document.getElementById('eAv').value}edId=null;saveAll();loadProf()}
+  else if(a==='dl'){profs=profs.filter(function(x){return x.id!==id});if(!profs.length)profs=[{id:'p'+Date.now(),name:'Гость',login:'guest',av:'🦌',cfg:{},notes:'',mails:[]}];if(curId===id)curId=profs[0].id;saveAll();loadProf()}
+});
+
+function renderMails(){document.getElementById('mailList').innerHTML=(curP().mails||[]).map(function(m){return '<div class="mitem"><b>От: '+m[0]+'</b><div>'+m[1]+'</div></div>'}).join('')}
+
+var gt=null,gx=180,gsc=0,cr={x:200,y:0};
+function startG(){
+  gsc=0;document.getElementById('gSc').textContent='0';if(gt)clearInterval(gt);
+  var ctx=document.getElementById('gCvs').getContext('2d');
+  gt=setInterval(function(){ctx.clearRect(0,0,420,240);cr.y+=4;if(cr.y>240)cr={x:30+Math.random()*360,y:0};if(cr.y>190&&Math.abs(cr.x-(gx+20))<35){gsc++;document.getElementById('gSc').textContent=gsc;cr={x:30+Math.random()*360,y:0}}ctx.font='28px sans-serif';ctx.fillText('🥕',cr.x,cr.y);ctx.fillText('🐰',gx,222)},30);
+}
+
+loadProf();updateForestNews();
+if(cfg.pStartTab&&cfg.pStartTab!=='home')go(cfg.pStartTab);
+if(cfg.aAutoG==='on')addMsg('a','Приветствую вас, '+cfg.aUser+'! Я Ваш Лосяш.');
+
+document.getElementById('logoBtn').addEventListener('click',function(){go('home')});
+['home','ai','maps','srv','set'].forEach(function(k){document.getElementById('b-'+k).addEventListener('click',function(){go(k)})});
+document.getElementById('pPill').addEventListener('click',function(){go('set')});
+document.getElementById('wMaps').addEventListener('click',function(){go('maps')});
+document.getElementById('wAi').addEventListener('click',function(){go('ai')});
+document.getElementById('nextNewsBtn').addEventListener('click',updateForestNews);
+document.getElementById('sBtn').addEventListener('click',doSearch);
+document.getElementById('yaBtn').addEventListener('click',function(){var q=encodeURIComponent(document.getElementById('qIn').value.trim());window.open('https://ya.ru/'+(q?'?text='+q:''),'_blank')});
+document.getElementById('qIn').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
+document.getElementById('catF').addEventListener('change',renderSites);
+document.getElementById('fVerBtn').addEventListener('click',function(){document.getElementById('cMod').classList.add('open')});
+document.getElementById('mNo').addEventListener('click',function(){document.getElementById('cMod').classList.remove('open')});
+document.getElementById('mYes').addEventListener('click',function(){window.location.href='losyash_characters_video.html'});
+document.getElementById('tAiSet').addEventListener('click',function(){var p=document.getElementById('aiSubSet');p.style.display=p.style.display==='none'?'block':'none'});
+document.getElementById('sendAi').addEventListener('click',sendAi);
+document.getElementById('aiIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&cfg.aEnter==='on')sendAi()});
+document.getElementById('vBtn').addEventListener('click',function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Голосовой ввод работает в Яндекс Браузере');return}var r=new SR();r.lang='ru-RU';r.onresult=function(e){document.getElementById('aiIn').value=e.results[0][0].transcript;sendAi()};r.start()});
+document.getElementById('bigV').addEventListener('click',function(){document.getElementById('vBtn').click()});
+document.getElementById('stpV').addEventListener('click',function(){if(window.speechSynthesis)speechSynthesis.cancel()});
+document.getElementById('addP').addEventListener('click',function(){var nm=document.getElementById('nNm').value.trim(),lg=document.getElementById('nLg').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'')||('u'+Date.now().toString().slice(-3));if(!nm)return;saveAll();var np={id:'p'+Date.now(),name:nm,login:lg,av:document.getElementById('nAv').value,cfg:{},notes:'',mails:[['Лосяш','Добро пожаловать, '+nm+'!']]};profs.push(np);curId=np.id;document.getElementById('nNm').value='';document.getElementById('nLg').value='';saveAll();loadProf()});
+document.getElementById('rstP').addEventListener('click',function(){curP().cfg={};saveAll();loadProf()});
+['mail','trans','notes','game'].forEach(function(k){document.getElementById('st-'+k).addEventListener('click',function(){['mail','trans','notes','game'].forEach(function(x){document.getElementById('srv-'+x).style.display=x===k?'block':'none';document.getElementById('st-'+x).className=x===k?'btn':'btn sec'})})});
+document.getElementById('sndM').addEventListener('click',function(){var to=document.getElementById('mTo').value,tx=document.getElementById('mTx').value.trim();if(!tx)return;var p=curP();p.mails.push(['Вы → '+to,tx]);p.mails.push([to,'Получил письмо! Скоро увидимся!']);document.getElementById('mTx').value='';saveAll();renderMails()});
+document.getElementById('notesArea').addEventListener('input',function(){curP().notes=this.value;saveAll()});
+document.getElementById('doTr').addEventListener('click',function(){var t=document.getElementById('trIn').value.trim();if(!t)return;document.getElementById('trOut').value='Перевожу...';fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+document.getElementById('trDir').value.replace('-','|')).then(function(r){return r.json()}).then(function(d){document.getElementById('trOut').value=d.responseData.translatedText||t}).catch(function(){document.getElementById('trOut').value='Ошибка сети'})});
+document.getElementById('gSt').addEventListener('click',startG);
+document.getElementById('gL').addEventListener('click',function(){gx=Math.max(0,gx-35)});
+document.getElementById('gR').addEventListener('click',function(){gx=Math.min(380,gx+35)});
+document.getElementById('pl-los').addEventListener('click',function(){document.getElementById('mapInfo').textContent='📍 Домик Лосяша и обсерватория.'});
+document.getElementById('pl-kop').addEventListener('click',function(){document.getElementById('mapInfo').textContent='📍 Огород Копатыча: мёд и морковка.'});
+document.getElementById('pl-pin').addEventListener('click',function(){document.getElementById('mapInfo').textContent='📍 Ангар Пина и Шаролёт.'});
+document.getElementById('pl-kro').addEventListener('click',function(){document.getElementById('mapInfo').textContent='📍 Домик Кроша и Ёжика.'});
+document.getElementById('pl-nyu').addEventListener('click',function(){document.getElementById('mapInfo').textContent='📍 Поляна Нюши и Бараша.'});
+</script>
+</body>
+</html>
