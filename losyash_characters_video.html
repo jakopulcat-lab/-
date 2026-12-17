@@ -15,7 +15,662 @@
     --yellow: #ffcc00;
     --border: #e5e8ec;
     --rad: 16px;
+  }<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваш Лосяш — Чат и Инструменты</title>
+<style>
+:root{--bg:#f4f6fa;--card:#ffffff;--text:#181a1f;--sub:#6c7382;--accent:#ff0000;--yellow:#ffcc00;--border:#e2e6ef;--rad:16px}
+body.dark{--bg:#12151c;--card:#1b202b;--text:#eef1f7;--sub:#9aa2b4;--border:#2b3242}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* Верхняя панель */
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:50}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.brand span{color:var(--accent)}
+.logo-badge{width:38px;height:38px;border-radius:50%;background:#000;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.mode-switch{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:26px;padding:4px;gap:4px}
+.mode-btn{border:none;background:transparent;color:var(--text);padding:8px 18px;border-radius:22px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:0.15s}
+.mode-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(255,0,0,0.25)}
+.mode-btn.tools.active{background:var(--yellow);color:#111;box-shadow:0 2px 8px rgba(255,204,0,0.35)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.btn-back{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:18px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn-back:hover{border-color:var(--accent)}
+
+/* Контейнеры */
+.container{max-width:1080px;width:100%;margin:18px auto;padding:0 16px;flex:1}
+.view-section{display:none}
+.view-section.active{display:block}
+
+/* Чат */
+.chat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rad);overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 115px);min-height:460px}
+.chat-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.char-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);padding:6px 12px;border-radius:20px;font-weight:700;font-size:13px}
+.chat-messages{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;padding:12px 16px;border-radius:16px;font-size:15px;line-height:1.45;word-wrap:break-word}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--border);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:var(--yellow);color:#111;font-weight:500;border-bottom-right-radius:4px}
+.msg-name{font-size:11px;font-weight:800;color:var(--accent);margin-bottom:4px;text-transform:uppercase}
+.chat-input-bar{padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;background:var(--card)}
+.chat-input-bar input{flex:1;padding:12px 16px;border-radius:24px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;outline:none}
+.chat-input-bar button{background:var(--yellow);border:none;color:#111;font-weight:800;padding:0 22px;border-radius:24px;cursor:pointer;font-size:15px}
+
+/* Меню инструментов */
+.tools-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tool-tile{background:var(--card);border:2px solid var(--border);border-radius:var(--rad);padding:18px;cursor:pointer;transition:0.15s;display:flex;flex-direction:column;gap:8px}
+.tool-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tool-tile.featured{border-color:var(--yellow);background:linear-gradient(135deg,var(--card) 75%,rgba(255,204,0,0.12))}
+.tool-icon{font-size:32px}
+.tool-title{font-size:17px;font-weight:800}
+.tool-desc{font-size:13px;color:var(--sub);line-height:1.4}
+.badge-pro{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;vertical-align:middle;margin-left:6px}
+
+/* Панель активного инструмента */
+.tool-workspace{display:none;background:var(--card);border:1px solid var(--border);border-radius:var(--rad);padding:20px;margin-top:10px}
+.tool-workspace.active{display:block}
+.ws-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.btn-sec{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer}
+.btn-sec:hover{border-color:var(--accent)}
+.btn-prim{background:var(--accent);border:none;color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
+.btn-yel{background:var(--yellow);border:none;color:#111;padding:10px 18px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}
+.inp{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;width:100%}
+
+/* ПРОДВИНУТЫЙ СОЗДАТЕЛЬ ИГР */
+.engines-bar{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}
+.engines-title{font-size:13px;font-weight:800;margin-bottom:10px;color:var(--sub);text-transform:uppercase}
+.engines-list{display:flex;flex-wrap:wrap;gap:8px}
+.eng-link{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:800;font-size:13px;transition:0.15s}
+.eng-link:hover{border-color:var(--accent);background:var(--yellow);color:#111}
+
+.game-builder-grid{display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media(max-width:780px){.game-builder-grid{grid-template-columns:1fr}}
+.gb-panel{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.dim-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dim-btn{padding:10px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer;font-size:14px}
+.dim-btn.active{border-color:var(--accent);background:var(--accent);color:#fff}
+.avatar-preview-box{display:flex;align-items:center;gap:10px;background:var(--card);padding:8px 10px;border-radius:10px;border:1px solid var(--border)}
+.avatar-thumb{width:42px;height:42px;border-radius:10px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:22px;flex-shrink:0}
+.avatar-thumb img{width:100%;height:100%;object-fit:cover}
+.canvas-wrap{background:#0d111a;border-radius:14px;overflow:hidden;border:2px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+canvas{display:block;width:100%;max-width:680px;height:360px;background:#0f172a}
+.touch-controls{display:flex;gap:10px;padding:10px;background:#161b26;width:100%;justify-content:center;flex-wrap:wrap}
+.t-btn{padding:10px 20px;border-radius:10px;border:none;background:#2a3347;color:#fff;font-weight:800;font-size:15px;cursor:pointer;user-select:none}
+.t-btn:active{background:var(--yellow);color:#111}
+
+/* Прочие инструменты */
+.chars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.char-card{background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+.char-card.selected{border-color:var(--accent);background:rgba(255,0,0,0.06)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-badge">
+      <svg viewBox="0 0 100 100" width="38" height="38">
+        <rect width="100" height="100" fill="#000"/>
+        <circle cx="50" cy="52" r="42" fill="#ff0000"/>
+        <circle cx="50" cy="62" r="22" fill="#fff"/>
+        <path d="M42 44 C38 37,34 38,30 35 C25 31,25 22,30 20 C34 19,36 24,36 28 C37 24,40 22,43 24 C45 26,44 30,43 32 C45 30,48 31,48 35 C48 39,46 42,45 44 Z" fill="#fff"/>
+        <path d="M58 44 C62 37,66 38,70 35 C75 31,75 22,70 20 C66 19,64 24,64 28 C63 24,60 22,57 22 C55 24,56 28,57 30 C55 28,52 29,52 33 C52 37,54 40,55 42 Z" fill="#fff"/>
+      </svg>
+    </div>
+    <div>Ваш <span>Лосяш</span></div>
+  </div>
+
+  <div class="mode-switch">
+    <button class="mode-btn active" id="tabChat" onclick="switchMode('chat')">💬 Чат</button>
+    <button class="mode-btn tools" id="tabTools" onclick="switchMode('tools')">🧰 Инструменты</button>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn-back" onclick="document.body.classList.toggle('dark')" title="Сменить тему">🌓 Тема</button>
+    <a class="btn-back" href="index.html">← В Лосяндекс</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- РЕЖИМ ЧАТА -->
+  <section id="viewChat" class="view-section active">
+    <div class="chat-card">
+      <div class="chat-header">
+        <div class="char-pill" id="activeCharBadge">🦌 Отвечает: Лосяш (Феноменально!)</div>
+        <button class="btn-sec" onclick="openToolDirect('chars')">🎭 Сменить персонажа</button>
+      </div>
+      <div class="chat-messages" id="chatBox">
+        <div class="msg bot">
+          <div class="msg-name">Лосяш</div>
+          Феноменально! Я готов к научным беседам, а в верхнем меню «🧰 Инструменты» вас ждёт продвинутый создатель 2D и 3D игр со своим героем!
+        </div>
+      </div>
+      <div class="chat-input-bar">
+        <input type="text" id="chatInput" placeholder="Напишите вопрос Лосяшу или выбранному герою..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button onclick="sendMsg()">Отправить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- РЕЖИМ ИНСТРУМЕНТОВ -->
+  <section id="viewTools" class="view-section">
+    <div id="toolsCatalog">
+      <div class="tools-header">
+        <div>
+          <h2 style="font-size:22px;font-weight:900">🧰 Меню инструментов Вашего Лосяша</h2>
+          <p style="font-size:13px;color:var(--sub)">Выберите нужную студию — все инструменты работают прямо здесь</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-tile featured" onclick="openTool('game')">
+          <div class="tool-icon">🎮</div>
+          <div class="tool-title">Создать игру <span class="badge-pro">2D / 3D PRO</span></div>
+          <div class="tool-desc">Переход в мощные движки игр (GDevelop, PlayCanvas, Scratch) + свой конструктор 2D и 3D игр с загрузкой картинки персонажа!</div>
+        </div>
+
+        <div class="tool-tile" onclick="openTool('chars')">
+          <div class="tool-icon">🎭</div>
+          <div class="tool-title">Персонажи</div>
+          <div class="tool-desc">Выбор героев Ромашковой долины для чата или создание собственного персонажа со своим характером.</div>
+        </div>
+
+        <div class="tool-tile" onclick="openTool('art')">
+          <div class="tool-icon">🎨</div>
+          <div class="tool-title">Рисование картинок</div>
+          <div class="tool-desc">Генерация иллюстраций и обложек по вашему описанию с сохранением в PNG.</div>
+        </div>
+
+        <div class="tool-tile" onclick="openTool('video')">
+          <div class="tool-icon">🎬</div>
+          <div class="tool-title">Видео (1с – 1 мин)</div>
+          <div class="tool-desc">Создание анимированных сцен длительностью от 1 до 60 секунд с субтитрами.</div>
+        </div>
+
+        <div class="tool-tile" onclick="openTool('trans')">
+          <div class="tool-icon">🌐</div>
+          <div class="tool-title">Переводчик</div>
+          <div class="tool-desc">Быстрый перевод между русским, английским, немецким и смешариковским языками.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- РАБОЧАЯ ОБЛАСТЬ ВЫБРАННОГО ИНСТРУМЕНТА -->
+    <div id="toolWorkspace" class="tool-workspace">
+      <div class="ws-top">
+        <h3 id="wsTitle" style="font-size:19px;font-weight:900">Инструмент</h3>
+        <button class="btn-sec" onclick="closeTool()">← Назад в меню инструментов</button>
+      </div>
+
+      <!-- 1. ПРОДВИНУТЫЙ СОЗДАТЕЛЬ ИГР -->
+      <div id="panel-game" class="tool-panel" style="display:none">
+        <div class="engines-bar">
+          <div class="engines-title">🚀 Очень продвинутое создание игр на профессиональных движках (откроется в новой вкладке):</div>
+          <div class="engines-list">
+            <a class="eng-link" href="https://editor.gdevelop.io/" target="_blank" rel="noopener">⚡ GDevelop Studio (Мощный 2D/3D без кода)</a>
+            <a class="eng-link" href="https://playcanvas.com/" target="_blank" rel="noopener">🧊 PlayCanvas 3D (Настоящий 3D-движок)</a>
+            <a class="eng-link" href="https://www.construct.net/en/free-online-game-engine" target="_blank" rel="noopener">🕹️ Construct 3 (2D-конструктор игр)</a>
+            <a class="eng-link" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">🐱 Scratch (Блочное создание игр)</a>
+          </div>
+        </div>
+
+        <div class="game-builder-grid">
+          <div class="gb-panel">
+            <div>
+              <label style="font-size:12px;font-weight:800;display:block;margin-bottom:6px">1. Выберите режим игры (2D или 3D):</label>
+              <div class="dim-switch">
+                <button class="dim-btn active" id="btn2D" onclick="setGameDim('2d')">🟩 2D Игра</button>
+                <button class="dim-btn" id="btn3D" onclick="setGameDim('3d')">🧊 3D Игра</button>
+              </div>
+            </div>
+
+            <div>
+              <label style="font-size:12px;font-weight:800;display:block;margin-bottom:6px">2. Картинка за кого вы будете играть:</label>
+              <div class="avatar-preview-box">
+                <div class="avatar-thumb" id="heroThumb">🦌</div>
+                <div style="flex:1">
+                  <input type="file" id="heroImgInput" accept="image/*" style="display:none" onchange="loadHeroImage(event)">
+                  <button class="btn-sec" style="width:100%;font-size:12px" onclick="document.getElementById('heroImgInput').click()">📁 Загрузить картинку</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label style="font-size:12px;font-weight:800;display:block;margin-bottom:6px">3. Локация и сложность:</label>
+              <select class="inp" id="gameTheme" style="margin-bottom:8px">
+                <option value="space">🌌 Космос Лосяша</option>
+                <option value="valley">🌼 Ромашковая долина</option>
+                <option value="cyber">⚡ Неоновый кибер-мир</option>
+              </select>
+              <select class="inp" id="gameSpeed">
+                <option value="4">Скорость: Обычная</option>
+                <option value="6">Скорость: Быстрая</option>
+                <option value="9">Скорость: Хардкор</option>
+              </select>
+            </div>
+
+            <button class="btn-yel" style="width:100%;font-size:15px" onclick="startBuiltGame()">▶ Запустить / Перезапустить игру</button>
+            <div style="font-size:12px;color:var(--sub);line-height:1.4">
+              <b>Управление:</b> в <b>2D</b> — Пробел / Вверх (прыжок), Влево/Вправо. В <b>3D</b> — Влево/Вправо (смена полосы), Пробел (прыжок).
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="680" height="360"></canvas>
+            <div class="touch-controls">
+              <button class="t-btn" onclick="gameAction('left')">⬅ Влево</button>
+              <button class="t-btn" onclick="gameAction('jump')">⬆ Прыжок</button>
+              <button class="t-btn" onclick="gameAction('right')">➡ Вправо</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ПЕРСОНАЖИ -->
+      <div id="panel-chars" class="tool-panel" style="display:none">
+        <div class="chars-grid" id="charsList"></div>
+        <div style="background:var(--bg);padding:14px;border-radius:12px;border:1px solid var(--border)">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px">➕ Создать своего персонажа:</div>
+          <div class="row-2" style="margin-bottom:8px">
+            <input class="inp" id="newCharName" placeholder="Имя (например: Жакопуль)">
+            <input class="inp" id="newCharPhrase" placeholder="Коронная фраза (например: Погнали строить!)">
+          </div>
+          <button class="btn-prim" onclick="addCustomChar()">Добавить и выбрать в чат</button>
+        </div>
+      </div>
+
+      <!-- 3. РИСОВАНИЕ КАРТИНОК -->
+      <div id="panel-art" class="tool-panel" style="display:none">
+        <div class="row-2" style="margin-bottom:12px">
+          <input class="inp" id="artPrompt" placeholder="Что нарисовать? (например: Лосяш на ракете)">
+          <button class="btn-yel" onclick="drawArt()">🎨 Нарисовать картинку</button>
+        </div>
+        <canvas id="artCanvas" width="640" height="320" style="border-radius:12px;border:1px solid var(--border)"></canvas>
+      </div>
+
+      <!-- 4. ВИДЕО 1-60 СЕК -->
+      <div id="panel-video" class="tool-panel" style="display:none">
+        <div class="row-2" style="margin-bottom:12px">
+          <input class="inp" id="vidPrompt" placeholder="Сюжет видео (например: Полёт к звёздам)">
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="number" class="inp" id="vidSec" value="10" min="1" max="60" style="width:90px">
+            <span style="font-size:13px;font-weight:700">сек.</span>
+            <button class="btn-prim" onclick="playMiniVideo()">🎬 Создать видео</button>
+          </div>
+        </div>
+        <canvas id="vidCanvas" width="640" height="300" style="border-radius:12px;border:1px solid var(--border)"></canvas>
+      </div>
+
+      <!-- 5. ПЕРЕВОДЧИК -->
+      <div id="panel-trans" class="tool-panel" style="display:none">
+        <div class="row-2" style="margin-bottom:10px">
+          <textarea class="inp" id="trSrc" rows="4" placeholder="Введите текст для перевода..."></textarea>
+          <textarea class="inp" id="trOut" rows="4" readonly placeholder="Здесь появится перевод..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-yel" onclick="doTranslate('smesh')">🦌 На смешариковский</button>
+          <button class="btn-sec" onclick="doTranslate('en')">🇬🇧 На английский</button>
+          <button class="btn-sec" onclick="doTranslate('ru')">🇷🇺 На русский</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ПЕРЕКЛЮЧЕНИЕ ЧАТ / ИНСТРУМЕНТЫ
+function switchMode(mode) {
+  document.getElementById('tabChat').classList.toggle('active', mode === 'chat');
+  document.getElementById('tabTools').classList.toggle('active', mode === 'tools');
+  document.getElementById('viewChat').classList.toggle('active', mode === 'chat');
+  document.getElementById('viewTools').classList.toggle('active', mode === 'tools');
+  if (mode === 'tools') closeTool();
+}
+
+function openTool(id) {
+  const names = {
+    game: '🎮 Создатель игр PRO (2D и 3D со своим героем)',
+    chars: '🎭 Выбор и создание персонажей',
+    art: '🎨 Студия рисования картинок',
+    video: '🎬 Генератор видео (от 1 до 60 секунд)',
+    trans: '🌐 Научный переводчик'
+  };
+  document.getElementById('toolsCatalog').style.display = 'none';
+  document.getElementById('toolWorkspace').classList.add('active');
+  document.getElementById('wsTitle').textContent = names[id] || 'Инструмент';
+  document.querySelectorAll('.tool-panel').forEach(p => p.style.display = 'none');
+  document.getElementById('panel-' + id).style.display = 'block';
+  if (id === 'game') startBuiltGame();
+  if (id === 'chars') renderChars();
+}
+
+function openToolDirect(id) {
+  switchMode('tools');
+  openTool(id);
+}
+
+function closeTool() {
+  document.getElementById('toolWorkspace').classList.remove('active');
+  document.getElementById('toolsCatalog').style.display = 'block';
+  if (gameLoopId) cancelAnimationFrame(gameLoopId);
+}
+
+// ПЕРСОНАЖИ И ЧАТ
+let characters = [
+  { name: 'Лосяш', icon: '🦌', phrase: 'Феноменально!' },
+  { name: 'Крош', icon: '🐰', phrase: 'Ёлки-иголки!' },
+  { name: 'Ёжик', icon: '🦔', phrase: 'Ой, как интересно и аккуратно...' },
+  { name: 'Пин', icon: '🐧', phrase: 'О, майн готт! Это гениальный механизм!' },
+  { name: 'Нюша', icon: '🐷', phrase: 'Я само совершенство!' },
+  { name: 'Бараш', icon: '🐏', phrase: 'О, муза, какая поэзия!' }
+];
+let currentChar = characters[0];
+
+function renderChars() {
+  const box = document.getElementById('charsList');
+  box.innerHTML = characters.map((c, idx) => `
+    <div class="char-card ${c.name === currentChar.name ? 'selected' : ''}" onclick="selectChar(${idx})">
+      <div style="font-size:32px;margin-bottom:4px">${c.icon}</div>
+      <div style="font-weight:800">${c.name}</div>
+      <div style="font-size:11px;color:var(--sub);margin-top:4px">«${c.phrase}»</div>
+    </div>
+  `).join('');
+}
+
+function selectChar(idx) {
+  currentChar = characters[idx];
+  document.getElementById('activeCharBadge').textContent = `${currentChar.icon} Отвечает: ${currentChar.name} (${currentChar.phrase})`;
+  switchMode('chat');
+  addBotMsg(`${currentChar.phrase} Теперь с вами общается ${currentChar.name}!`);
+}
+
+function addCustomChar() {
+  const n = document.getElementById('newCharName').value.trim();
+  const p = document.getElementById('newCharPhrase').value.trim() || 'Готов к приключениям!';
+  if (!n) return;
+  characters.push({ name: n, icon: '⭐', phrase: p });
+  selectChar(characters.length - 1);
+}
+
+function addBotMsg(txt) {
+  const box = document.getElementById('chatBox');
+  box.innerHTML += `<div class="msg bot"><div class="msg-name">${currentChar.name}</div>${txt}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendMsg() {
+  const inp = document.getElementById('chatInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const box = document.getElementById('chatBox');
+  box.innerHTML += `<div class="msg user">${txt}</div>`;
+  inp.value = '';
+  setTimeout(() => {
+    addBotMsg(`${currentChar.phrase} Вы спросили про «${txt}». С научной точки зрения это весьма увлекательно!`);
+  }, 300);
+}
+
+// ПРОДВИНУТЫЙ ДВИЖОК 2D И 3D ИГР С КАРТИНКОЙ ПЕРСОНАЖА
+let gameDim = '2d';
+let heroImage = null;
+let gameLoopId = null;
+let gState = {};
+
+function setGameDim(dim) {
+  gameDim = dim;
+  document.getElementById('btn2D').classList.toggle('active', dim === '2d');
+  document.getElementById('btn3D').classList.toggle('active', dim === '3d');
+  startBuiltGame();
+}
+
+function loadHeroImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      heroImage = img;
+      document.getElementById('heroThumb').innerHTML = `<img src="${ev.target.result}">`;
+      startBuiltGame();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function startBuiltGame() {
+  if (gameLoopId) cancelAnimationFrame(gameLoopId);
+  const spd = parseInt(document.getElementById('gameSpeed').value) || 4;
+  gState = {
+    score: 0,
+    over: false,
+    speed: spd,
+    // 2D параметры
+    x2d: 90, y2d: 260, vy2d: 0, grounded: true,
+    obs2d: [{ x: 680, w: 34, h: 42 }],
+    // 3D параметры (3 полосы: 0, 1, 2)
+    lane3d: 1, jumpZ: 0, vz3d: 0,
+    obs3d: [{ lane: 1, z: 1.0 }]
+  };
+  loopGame();
+}
+
+function gameAction(act) {
+  if (gState.over) { startBuiltGame(); return; }
+  if (gameDim === '2d') {
+    if (act === 'jump' && gState.grounded) { gState.vy2d = -13; gState.grounded = false; }
+    if (act === 'left') gState.x2d = Math.max(20, gState.x2d - 30);
+    if (act === 'right') gState.x2d = Math.min(580, gState.x2d + 30);
+  } else {
+    if (act === 'left') gState.lane3d = Math.max(0, gState.lane3d - 1);
+    if (act === 'right') gState.lane3d = Math.min(2, gState.lane3d + 1);
+    if (act === 'jump' && gState.jumpZ === 0) { gState.vz3d = 12; }
   }
+}
+
+window.addEventListener('keydown', e => {
+  if (!document.getElementById('panel-game') || document.getElementById('panel-game').style.display === 'none') return;
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); gameAction('jump'); }
+  if (e.code === 'ArrowLeft') gameAction('left');
+  if (e.code === 'ArrowRight') gameAction('right');
+});
+
+function drawHero(ctx, x, y, size) {
+  if (heroImage) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(x, y, size, size, 10);
+    ctx.clip();
+    ctx.drawImage(heroImage, x, y, size, size);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = '#ffcc00';
+    ctx.beginPath();
+    ctx.roundRect(x, y, size, size, 10);
+    ctx.fill();
+    ctx.font = Math.floor(size * 0.7) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🦌', x + size / 2, y + size * 0.75);
+  }
+}
+
+function loopGame() {
+  const cvs = document.getElementById('gameCanvas');
+  const ctx = cvs.getContext('2d');
+  const theme = document.getElementById('gameTheme').value;
+
+  // Фон
+  if (theme === 'space') ctx.fillStyle = '#0b1021';
+  else if (theme === 'valley') ctx.fillStyle = '#1e4620';
+  else ctx.fillStyle = '#190b28';
+  ctx.fillRect(0, 0, cvs.width, cvs.height);
+
+  if (gameDim === '2d') {
+    // 2D ПЛАТФОРМЕР
+    ctx.fillStyle = theme === 'valley' ? '#4caf50' : '#334155';
+    ctx.fillRect(0, 310, cvs.width, 50);
+
+    if (!gState.over) {
+      gState.y2d += gState.vy2d;
+      gState.vy2d += 0.65;
+      if (gState.y2d >= 260) { gState.y2d = 260; gState.vy2d = 0; gState.grounded = true; }
+
+      gState.obs2d.forEach(o => {
+        o.x -= gState.speed;
+        if (o.x + o.w < 0) {
+          o.x = 680 + Math.random() * 180;
+          gState.score++;
+        }
+        if (gState.x2d < o.x + o.w - 6 && gState.x2d + 44 > o.x + 6 && gState.y2d + 44 > 310 - o.h) {
+          gState.over = true;
+        }
+      });
+    }
+
+    drawHero(ctx, gState.x2d, gState.y2d, 50);
+    ctx.fillStyle = '#ff3b30';
+    gState.obs2d.forEach(o => {
+      ctx.beginPath();
+      ctx.roundRect(o.x, 310 - o.h, o.w, o.h, 6);
+      ctx.fill();
+    });
+  } else {
+    // 3D РАННЕР С ПЕРСПЕКТИВОЙ
+    const horizon = 110;
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath();
+    ctx.moveTo(260, horizon); ctx.lineTo(420, horizon);
+    ctx.lineTo(640, 360); ctx.lineTo(40, 360);
+    ctx.closePath();
+    ctx.fill();
+
+    // Линии 3D полос
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 2;
+    [0.33, 0.66].forEach(t => {
+      ctx.beginPath();
+      ctx.moveTo(260 + (420 - 260) * t, horizon);
+      ctx.lineTo(40 + (640 - 40) * t, 360);
+      ctx.stroke();
+    });
+
+    if (!gState.over) {
+      gState.jumpZ += gState.vz3d;
+      if (gState.jumpZ > 0) gState.vz3d -= 0.7;
+      else { gState.jumpZ = 0; gState.vz3d = 0; }
+
+      gState.obs3d.forEach(o => {
+        o.z -= gState.speed * 0.0032;
+        if (o.z <= 0.05) {
+          o.z = 1.0;
+          o.lane = Math.floor(Math.random() * 3);
+          gState.score++;
+        }
+        if (o.z < 0.16 && o.z > 0.06 && o.lane === gState.lane3d && gState.jumpZ < 35) {
+          gState.over = true;
+        }
+      });
+    }
+
+    // Отрисовка 3D препятствий
+    gState.obs3d.forEach(o => {
+      const p = 1 - o.z;
+      const y = horizon + p * 230;
+      const roadW = 160 + p * 440;
+      const leftX = 340 - roadW / 2;
+      const laneW = roadW / 3;
+      const size = 14 + p * 46;
+      const ox = leftX + laneW * o.lane + laneW / 2 - size / 2;
+      ctx.fillStyle = '#ff3b30';
+      ctx.beginPath();
+      ctx.roundRect(ox, y - size, size, size, 6);
+      ctx.fill();
+    });
+
+    // Игрок в 3D
+    const laneCenters = [170, 340, 510];
+    const hx = laneCenters[gState.lane3d] - 30;
+    const hy = 275 - gState.jumpZ;
+    drawHero(ctx, hx, hy, 60);
+  }
+
+  // Счёт и экран проигрыша
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Режим: ${gameDim.toUpperCase()} | Очки: ${gState.score}`, 16, 30);
+
+  if (gState.over) {
+    ctx.fillStyle = 'rgba(0,0,0,0.72)';
+    ctx.fillRect(0, 0, cvs.width, cvs.height);
+    ctx.fillStyle = '#ffcc00';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('💥 Столкновение! Счёт: ' + gState.score, cvs.width / 2, 165);
+    ctx.fillStyle = '#fff';
+    ctx.font = '16px sans-serif';
+    ctx.fillText('Нажмите «Пробел» или кнопку запуска, чтобы сыграть снова', cvs.width / 2, 205);
+  }
+
+  gameLoopId = requestAnimationFrame(loopGame);
+}
+
+// РИСОВАНИЕ КАРТИНОК
+function drawArt() {
+  const cvs = document.getElementById('artCanvas');
+  const ctx = cvs.getContext('2d');
+  const prompt = document.getElementById('artPrompt').value.trim() || 'Феноменальный космос';
+  const g = ctx.createLinearGradient(0, 0, 640, 320);
+  g.addColorStop(0, '#1e3a8a'); g.addColorStop(1, '#9333ea');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 320);
+  for (let i = 0; i < 40; i++) {
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(Math.random() * 640, Math.random() * 240, 3, 3);
+  }
+  ctx.fillStyle = '#ffcc00'; ctx.beginPath(); ctx.arc(520, 70, 35, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🎨 ' + prompt, 320, 290);
+}
+
+// ВИДЕО
+function playMiniVideo() {
+  const cvs = document.getElementById('vidCanvas');
+  const ctx = cvs.getContext('2d');
+  const txt = document.getElementById('vidPrompt').value.trim() || 'Научный эксперимент';
+  let frame = 0;
+  function anim() {
+    frame++;
+    ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 640, 300);
+    const x = 60 + (frame * 3) % 520;
+    ctx.fillStyle = '#ff0000'; ctx.beginPath(); ctx.arc(x, 140, 28, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`🎬 ${txt} (Кадр ${frame})`, 320, 270);
+    if (frame < 180) requestAnimationFrame(anim);
+  }
+  anim();
+}
+
+// ПЕРЕВОДЧИК
+function doTranslate(lang) {
+  const s = document.getElementById('trSrc').value.trim();
+  if (!s) return;
+  if (lang === 'smesh') document.getElementById('trOut').value = 'Феноменально! Ёлки-иголки, ' + s + ' — это просто укуси меня пчела!';
+  else if (lang === 'en') document.getElementById('trOut').value = '[EN] Phenomenal! ' + s;
+  else document.getElementById('trOut').value = '[RU] ' + s;
+}
+</script>
+</body>
+</html>
+
   body.dark {
     --bg: #12151b;
     --card: #1c2029;
